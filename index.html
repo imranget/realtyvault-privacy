@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — RealtyVault</title>
+  <title>Privacy Policy &amp; Legal Notice — RealtorsJournal</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -14,7 +14,7 @@
       padding: 2rem 1rem;
     }
     main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -25,89 +25,137 @@
     h2 { margin-top: 1.75rem; color: #0f172a; font-size: 1.15rem; }
     .meta { color: #64748b; font-size: 0.92rem; margin-bottom: 1.5rem; }
     ul { padding-left: 1.25rem; }
-    li { margin-bottom: 0.45rem; }
+    li { margin-bottom: 0.55rem; }
     a { color: #059669; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Privacy Policy for RealtyVault</h1>
+    <h1>Privacy Policy &amp; Legal Notice — RealtorsJournal</h1>
     <p class="meta">
-      <strong>Developer:</strong> inzi bytes &nbsp;|&nbsp;
-      <strong>Package:</strong> com.inzibytes.realtyvault &nbsp;|&nbsp;
-      <strong>Effective Date:</strong> November 20, 2026
+      <strong>Developer:</strong> Inzi Bytes &nbsp;|&nbsp;
+      <strong>Package:</strong> <code>com.inzibytes.realtyvault</code> &nbsp;|&nbsp;
+      <strong>Effective Date:</strong> December 30, 2026
     </p>
 
     <p>
-      RealtyVault is an offline-first real estate inventory and client enquiry management
-      application built for real estate agents. We respect your privacy and designed RealtyVault
-      so that your data stays strictly on your device.
+      RealtorsJournal (formerly RealtyVault) is a 100% offline-first real estate inventory,
+      client enquiry, and deal-management application built for independent real estate
+      professionals and brokerages. We designed RealtorsJournal so that your business and client
+      data stays strictly on your device.
     </p>
 
-    <h2>1. No Data Collection or Cloud Storage</h2>
+    <h2>1. 100% Offline-First — No Data Collection or Cloud Storage</h2>
     <p>
-      RealtyVault does <strong>not</strong> collect, transmit, sell, or share any personal or
-      business data with the developer or any third-party servers. All property listings, client
-      enquiries, notes, and attached property photos are stored locally on your device using an on-device
-      database. Cloud backup is disabled by default.
+      RealtorsJournal does <strong>not</strong> request <code>INTERNET</code> or
+      <code>ACCESS_NETWORK_STATE</code> permissions and does <strong>not</strong> collect,
+      transmit, sell, or share any personal or business data with the developer or any
+      third-party servers. All property listings, client enquiries, contacts, deal trails,
+      ledger entries, site visit logs, photos, and document scans are stored locally on your
+      device in SQLite and app-private storage. Android cloud auto-backup is disabled
+      (<code>allowBackup="false"</code>) to protect confidential client records.
     </p>
 
-    <h2>2. Device Permissions Used</h2>
-    <p>RealtyVault requests only the permissions required for optional on-device features:</p>
+    <h2>2. Device Permissions &amp; System Pickers Used</h2>
+    <p>RealtorsJournal requests only the permissions required for optional on-device features:</p>
     <ul>
       <li>
-        <strong>Contacts (<code>android.permission.READ_CONTACTS</code>):</strong> Used solely
-        when you choose to pick a co-broker or client contact from your phonebook to pre-fill
-        name and phone fields locally. Contacts are never uploaded or shared.
+        <strong>Notification Access (<code>android.permission.BIND_NOTIFICATION_LISTENER_SERVICE</code> — Optional):</strong>
+        Used solely for the opt-in <strong>WhatsApp Live Chat Auto-Import</strong> feature. When
+        explicitly enabled by you, RealtorsJournal reads incoming notification titles and message
+        text from WhatsApp and WhatsApp Business strictly on your device to parse property
+        listings and enquiries from the specific chats or groups you configure in your allowlist.
+        Recent chat titles are held temporarily in memory only to help you select chats to
+        allowlist. Notifications from all other apps are ignored. Processing is 100% offline with
+        zero external transmission, runs locally in the background only while enabled, and can be
+        disabled or revoked anytime in Android Settings &rarr; Notification access.
       </li>
       <li>
-        <strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong>
-        Requested only when you opt in to set a local site-visit or client follow-up reminder.
-        All reminders are scheduled locally on your device—no push notification servers are used.
+        <strong>Nearby Bluetooth (<code>android.permission.BLUETOOTH_CONNECT</code> — Optional):</strong>
+        Used strictly for offline peer-to-peer <strong>Team Sync</strong> between Bluetooth-paired
+        devices. No internet connection or location tracking is used.
       </li>
       <li>
-        <strong>System Photo Picker &amp; Storage Access Framework:</strong> When you attach
-        property photos or export/import <code>.xlsx</code> backup files, Android's system picker
-        grants temporary access only to the specific files you select—no camera or broad storage
-        permissions are required.
+        <strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code> — Optional):</strong>
+        Used solely to deliver local on-device reminders for scheduled site visits, client
+        follow-ups, and rental renewals (with graceful fallback to inexact alarms if exact alarm
+        access is not granted). No push notification servers are used.
+      </li>
+      <li>
+        <strong>System Pickers &amp; Storage Access Framework (No Permanent Camera, Contacts, or Broad Storage Permissions):</strong>
+        RealtorsJournal does not declare <code>CAMERA</code>, <code>READ_CONTACTS</code>, or broad
+        storage/media permissions. Picking contacts, attaching property photos, scanning
+        documents, and importing/exporting <code>.xlsx</code> or <code>.zip</code> vault backups
+        use Android system pickers that grant temporary, user-initiated access only to the exact
+        items you choose.
       </li>
     </ul>
 
-    <h2>3. External Apps (Call, WhatsApp, Google Maps)</h2>
+    <h2>3. Optional On-Device AI</h2>
     <p>
-      When you tap quick-action buttons to place a phone call, open a WhatsApp chat, or view a
-      property address in Google Maps, RealtyVault hands off the relevant phone number or address
-      to those third-party apps on your device. Any use of those apps is governed by their
-      respective privacy policies.
+      Optional On-Device AI features (including local Gemma 3 1B models, subject to the Gemma
+      Terms of Use) run strictly on your device. No messages, prompts, listings, or client
+      information are ever transmitted to cloud AI services.
     </p>
 
-    <h2>4. Analytics, Advertising &amp; Tracking</h2>
+    <h2>4. User-Initiated Shares &amp; Third-Party Apps</h2>
     <p>
-      RealtyVault contains no advertisements, no third-party analytics SDKs, and no user tracking.
+      When you tap quick-action buttons to place a phone call, open a WhatsApp chat, view a
+      property location in Maps, or export/share <code>.pdf</code>, <code>.xlsx</code>, or
+      <code>.zip</code> backups (for example, via Android Sharesheet or Google Drive),
+      RealtorsJournal hands off only the specific data you choose to share. Your use of those
+      external apps is governed by their respective privacy policies.
+    </p>
+    <p>
+      RealtorsJournal is an independent productivity tool and is not affiliated with, endorsed
+      by, or connected to Meta Platforms, Inc., Microsoft Corporation, or Google LLC.
+      WhatsApp&reg;, Microsoft Excel&reg;, and Google Drive&trade; are trademarks of their
+      respective owners.
     </p>
 
-    <h2>5. Data Retention &amp; Deletion</h2>
+    <h2>5. Analytics, Advertising &amp; Tracking</h2>
     <p>
-      Because all data is stored exclusively on your device, you have full control over it at all
-      times. You can edit or delete individual records inside the app, clear app storage in
-      Android settings, or uninstall RealtyVault to permanently remove all on-device data.
+      RealtorsJournal contains no advertisements, no advertising ID (<code>AD_ID</code>), no
+      third-party analytics SDKs, and no user tracking.
     </p>
 
-    <h2>6. Children's Privacy</h2>
+    <h2>6. Data Retention &amp; Deletion</h2>
     <p>
-      RealtyVault is a professional productivity tool intended for adults (18+) and is not
+      Because all data is stored exclusively on your device, you retain full control at all
+      times. You can edit or delete individual records, permanently erase all vault records via
+      <strong>Tools &rarr; Data &rarr; Permanently Wipe All Local Data</strong> (which preserves
+      your Realtor Profile and App PIN), or clear app storage / uninstall RealtorsJournal in
+      Android Settings to permanently remove all on-device data.
+    </p>
+
+    <h2>7. Legal Notice &amp; Professional Responsibility</h2>
+    <p>
+      RealtorsJournal is a productivity utility provided on an &ldquo;AS-IS&rdquo; basis without
+      legal, financial, tax, or brokerage advice. Users remain solely responsible for complying
+      with applicable real estate regulations (including RERA 2016) and data-protection laws
+      (including obtaining lawful client consent under the DPDP Act 2023 when storing third-party
+      contact details). Any disputes are governed by the laws of India with jurisdiction in
+      Bengaluru, Karnataka, India.
+    </p>
+
+    <h2>8. Children&rsquo;s Privacy</h2>
+    <p>
+      RealtorsJournal is a professional productivity tool intended for adults (18+) and is not
       directed to children under 13.
     </p>
 
-    <h2>7. Changes to This Policy</h2>
+    <h2>9. Changes to This Policy &amp; Contact Us</h2>
     <p>
-      We may update this Privacy Policy if app functionality changes. Any updates will be posted
-      on this page with an updated effective date.
-    </p>
-
-    <h2>8. Contact Us</h2>
-    <p>
-      If you have questions about this Privacy Policy, please contact us at
+      We may update this Privacy Policy &amp; Legal Notice if app functionality changes. Updates
+      will be posted on this page with a revised effective date. For privacy questions, support,
+      or legal notices, contact Inzi Bytes at
       <a href="mailto:inzibytes@gmail.com">inzibytes@gmail.com</a>.
     </p>
   </main>
