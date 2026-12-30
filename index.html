@@ -78,9 +78,16 @@
         disabled or revoked anytime in Android Settings &rarr; Notification access.
       </li>
       <li>
-        <strong>Nearby Bluetooth (<code>android.permission.BLUETOOTH_CONNECT</code> — Optional):</strong>
+        <strong>Nearby Bluetooth (<code>BLUETOOTH_CONNECT</code>, and <code>BLUETOOTH</code> on Android 11 and below — Optional):</strong>
         Used strictly for offline peer-to-peer <strong>Team Sync</strong> between Bluetooth-paired
         devices. No internet connection or location tracking is used.
+      </li>
+      <li>
+        <strong>Biometrics &amp; Device Lock (<code>USE_BIOMETRIC</code> — Optional):</strong>
+        Used solely for optional <strong>App Lock</strong> and exiting <strong>Client Mode</strong>
+        via Android&rsquo;s on-device <code>BiometricPrompt</code> (Fingerprint, Face, or Device
+        PIN). Authentication is handled strictly by Android; RealtorsJournal never accesses,
+        stores, or transmits biometric data.
       </li>
       <li>
         <strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code> — Optional):</strong>
@@ -89,20 +96,26 @@
         access is not granted). No push notification servers are used.
       </li>
       <li>
-        <strong>System Pickers &amp; Storage Access Framework (No Permanent Camera, Contacts, or Broad Storage Permissions):</strong>
-        RealtorsJournal does not declare <code>CAMERA</code>, <code>READ_CONTACTS</code>, or broad
-        storage/media permissions. Picking contacts, attaching property photos, scanning
-        documents, and importing/exporting <code>.xlsx</code> or <code>.zip</code> vault backups
-        use Android system pickers that grant temporary, user-initiated access only to the exact
-        items you choose.
+        <strong>System Pickers, Voice Input &amp; Storage Access Framework (No Permanent Camera, Microphone, Contacts, or Broad Storage Permissions):</strong>
+        RealtorsJournal does not declare <code>CAMERA</code>, <code>RECORD_AUDIO</code>,
+        <code>READ_CONTACTS</code>, or broad storage/media permissions. Picking contacts, attaching
+        property photos, scanning documents, and importing/exporting <code>.xlsx</code> or
+        <code>.zip</code> vault backups use Android system pickers that grant temporary,
+        user-initiated access only to the exact items you choose. Optional voice-to-text entry
+        invokes Android&rsquo;s system speech recognizer (<code>RECOGNIZE_SPEECH</code>) and is
+        governed by your device&rsquo;s configured speech service provider.
       </li>
     </ul>
 
     <h2>3. Optional On-Device AI</h2>
     <p>
-      Optional On-Device AI features (including local Gemma 3 1B models, subject to the Gemma
-      Terms of Use) run strictly on your device. No messages, prompts, listings, or client
-      information are ever transmitted to cloud AI services.
+      Optional On-Device AI features run strictly on your device using either
+      <strong>Android AICore (Gemini Nano)</strong> on supported devices or a locally imported
+      <strong>Gemma 3 1B</strong> model (subject to the Gemma Terms of Use) powered by an optional
+      on-demand <strong>Google Play Feature Delivery</strong> runtime module
+      (<code>:slm_runtime</code>). Google Play handles delivery of the optional runtime module
+      under Google Play&rsquo;s privacy policy. No messages, prompts, listings, or client
+      information are ever transmitted by RealtorsJournal to cloud AI services.
     </p>
 
     <h2>4. User-Initiated Shares &amp; Third-Party Apps</h2>
@@ -138,11 +151,13 @@
     <h2>7. Legal Notice &amp; Professional Responsibility</h2>
     <p>
       RealtorsJournal is a productivity utility provided on an &ldquo;AS-IS&rdquo; basis without
-      legal, financial, tax, or brokerage advice. Users remain solely responsible for complying
-      with applicable real estate regulations (including RERA 2016) and data-protection laws
-      (including obtaining lawful client consent under the DPDP Act 2023 when storing third-party
-      contact details). Any disputes are governed by the laws of India with jurisdiction in
-      Bengaluru, Karnataka, India.
+      legal, financial, tax, or brokerage advice. The core solo workspace is free to use, while
+      optional Organization Workspace modules are activated via externally provisioned,
+      offline-verified Organization Keys with no in-app purchases or cloud license checks. Users
+      remain solely responsible for complying with applicable real estate regulations (including
+      RERA 2016) and data-protection laws (including obtaining lawful client consent under the
+      DPDP Act 2023 when storing third-party contact details). Any disputes are governed by the
+      laws of India with jurisdiction in Bengaluru, Karnataka, India.
     </p>
 
     <h2>8. Children&rsquo;s Privacy</h2>
