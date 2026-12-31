@@ -5,24 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RealtorsJournal — Offline AI Pack Download</title>
   <meta name="robots" content="noindex" />
-  <noscript>
-    <meta http-equiv="refresh" content="1; url=https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task" />
-  </noscript>
   <style>
-    :root { color-scheme: light dark; }
+    :root { color-scheme: dark; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
-      padding: 24px;
+      padding: 24px 16px;
       display: flex;
       min-height: 100vh;
       align-items: center;
       justify-content: center;
       background: #0f172a;
       color: #f8fafc;
+      box-sizing: border-box;
     }
     .card {
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       background: #1e293b;
       border: 1px solid #334155;
@@ -30,42 +28,98 @@
       padding: 28px;
       box-sizing: border-box;
     }
-    h1 { margin: 0 0 8px; font-size: 1.35rem; }
-    p { margin: 0 0 16px; line-height: 1.5; color: #cbd5e1; font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.4rem; line-height: 1.25; }
+    h2 {
+      margin: 20px 0 8px;
+      font-size: 0.98rem;
+      color: #f1f5f9;
+    }
+    p { margin: 0 0 14px; line-height: 1.55; color: #cbd5e1; font-size: 0.94rem; }
+    ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    ol li { margin-bottom: 6px; }
     .btn {
       display: inline-block;
       background: #10b981;
       color: #052e16;
       font-weight: 600;
       text-decoration: none;
-      padding: 12px 18px;
+      padding: 13px 20px;
       border-radius: 10px;
-      margin-bottom: 18px;
+      margin: 4px 0 8px;
     }
     .btn:hover { background: #34d399; }
+    .hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin: 0 0 18px;
+    }
     .meta {
       font-size: 0.82rem;
       color: #94a3b8;
       border-top: 1px solid #334155;
       padding-top: 14px;
+      margin-top: 18px;
       word-break: break-all;
+      line-height: 1.5;
     }
     .meta a { color: #a7f3d0; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #e2e8f0; }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>Downloading Offline AI Pack…</h1>
+    <div class="badge">RealtorsJournal · 100% Offline AI</div>
+    <h1>Offline AI Model Pack (Gemma 3 1B-IT)</h1>
     <p>
-      Your download of the <strong>Gemma 3 1B-IT (INT4 · ~555 MB)</strong> offline AI model pack for
-      RealtorsJournal should start automatically. Because RealtorsJournal has zero internet
-      permission for privacy, this optional MediaPipe <code>.task</code> model bundle is downloaded
-      through your browser and imported locally in <strong>Settings → On-Device AI</strong>.
+      This page provides the official optional on-device AI model pack
+      (<strong>Gemma 3 1B-IT, INT4 quantized · ~555 MB</strong>) for <strong>RealtorsJournal</strong>.
+      Once imported, it runs entirely on your Android device to assist with parsing property listings
+      and client enquiries — with no cloud servers, no accounts, and no data leaving your phone.
     </p>
+
     <a class="btn" href="https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task">
       Download Offline AI Pack (.task · ~555 MB)
     </a>
+    <p class="hint">Wi-Fi recommended. File downloads directly from GitHub Releases.</p>
+
+    <h2>Why does this download a <code>.task</code> file in your browser?</h2>
+    <p>
+      <strong>Zero internet permission:</strong> RealtorsJournal is built 100% offline-first and has
+      no Android internet permission, so the app cannot download files itself. Downloading through
+      your browser keeps the app completely network-isolated.
+    </p>
+    <p>
+      <strong>Single-file bundle:</strong> <code>.task</code> is Google MediaPipe's standard model
+      package format, bundling the quantized Gemma 3 1B-IT weights and tokenizer into one file for
+      easy local import.
+    </p>
+
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap <strong>Download Offline AI Pack</strong> above and wait for the download to finish.</li>
+      <li>Open <strong>RealtorsJournal → Settings → On-Device AI</strong>.</li>
+      <li>Choose <strong>Import Local Model</strong> and pick the downloaded <code>.task</code> file. The app verifies its SHA-256 checksum locally before enabling it.</li>
+    </ol>
+
     <div class="meta">
       <div><strong>File:</strong> <code>Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task</code></div>
       <div style="margin-top: 6px;"><strong>SHA-256:</strong> <code>ddfaf1210d8b4d1b812b5fadb6652999e852c8be6dd9abe353b9213a25262c10</code></div>
@@ -76,13 +130,5 @@
       </div>
     </div>
   </main>
-  <script>
-    window.addEventListener("load", function () {
-      setTimeout(function () {
-        window.location.href =
-          "https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task";
-      }, 400);
-    });
-  </script>
 </body>
 </html>
