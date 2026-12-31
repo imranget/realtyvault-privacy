@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RealtorsJournal — Offline AI Pack Download</title>
   <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task" />
+  <noscript>
+    <meta http-equiv="refresh" content="1; url=https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task" />
+  </noscript>
   <style>
     :root { color-scheme: light dark; }
     body {
@@ -51,19 +53,15 @@
     .meta a { color: #a7f3d0; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
   </style>
-  <script>
-    window.location.replace(
-      "https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task"
-    );
-  </script>
 </head>
 <body>
   <main class="card">
     <h1>Downloading Offline AI Pack…</h1>
     <p>
       Your download of the <strong>Gemma 3 1B-IT (INT4 · ~555 MB)</strong> offline AI model pack for
-      RealtorsJournal should start automatically. Once downloaded, import the <code>.task</code> file
-      in <strong>Settings → On-Device AI</strong>.
+      RealtorsJournal should start automatically. Because RealtorsJournal has zero internet
+      permission for privacy, this optional MediaPipe <code>.task</code> model bundle is downloaded
+      through your browser and imported locally in <strong>Settings → On-Device AI</strong>.
     </p>
     <a class="btn" href="https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task">
       Download Offline AI Pack (.task · ~555 MB)
@@ -78,5 +76,13 @@
       </div>
     </div>
   </main>
+  <script>
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        window.location.href =
+          "https://github.com/imranget/realtorsjournal-offline-ai/releases/download/gemma3-1b-v1/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task";
+      }, 400);
+    });
+  </script>
 </body>
 </html>
